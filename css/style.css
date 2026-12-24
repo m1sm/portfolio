@@ -1,0 +1,731 @@
+/*
+  三角 優太 ポートフォリオ
+
+  よく使うクラス
+    .w      中央に寄せる枠（ページの左右の余白）
+    .z      押すと拡大できる画像ボタン
+    .two    2列に並べる枠
+    .split  説明文と画像を横に並べる枠
+    .dark   背景が黒い範囲（写真、映像）
+*/
+
+/* ========== 共通の設定（色、文字、余白） ========== */
+
+:root {
+  color-scheme: light;
+  --ink: #111;
+  --sub: #5f5f5f;
+  --tile: #ececeb;
+  --line: #dcdcd8;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  background: #fff;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    16px/1.8 Archivo,
+    'IBM Plex Sans JP',
+    'Hiragino Sans',
+    'Yu Gothic',
+    sans-serif;
+  overflow-x: clip;
+}
+main {
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+h1,
+h3,
+.mail,
+figcaption b {
+  font-weight: 600;
+}
+h2 {
+  font-weight: 600;
+  font-stretch: 125%;
+  font-size: clamp(38px, 9.4vw, 150px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+}
+h2 div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+}
+h2 span {
+  display: block;
+}
+h2 small {
+  font:
+    500 16px/1.8 'IBM Plex Sans JP',
+    'Hiragino Sans',
+    sans-serif;
+  letter-spacing: 0;
+  margin-left: 0.3em;
+}
+h3 {
+  font-size: clamp(20px, 2.5vw, 36px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  word-break: auto-phrase;
+}
+a {
+  color: inherit;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.w {
+  max-width: 1640px;
+  margin: auto;
+  padding-inline: max(4vw, 20px);
+}
+section {
+  padding-top: clamp(88px, 11vw, 160px);
+}
+.note,
+.k {
+  color: var(--sub);
+}
+.note {
+  margin-top: 16px;
+}
+p,
+li {
+  word-break: auto-phrase;
+}
+.z {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.z img {
+  transition: scale 0.7s var(--ease);
+}
+:focus-visible {
+  outline: 2px solid #1a5bb0;
+  outline-offset: 4px;
+}
+.z:focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  .z:hover img {
+    scale: 1.02;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========== 上部のメニューと最初の画面 ========== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+}
+header .w {
+  display: flex;
+  align-items: center;
+  gap: 16px 40px;
+  justify-content: space-between;
+}
+h1 {
+  flex: none;
+  font-size: 17px;
+  line-height: 1.4;
+}
+nav {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-right: -10px;
+}
+nav a {
+  flex: none;
+  padding: 14px 10px;
+  font-size: 15px;
+  text-decoration: none;
+}
+nav span {
+  background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.45s var(--ease);
+}
+nav a:hover span,
+nav a[aria-current] span {
+  background-size: 100% 1px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+.hero .sub {
+  position: relative;
+  z-index: 2;
+}
+.trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.trail img {
+  position: absolute;
+  width: clamp(120px, 17vw, 260px);
+  left: 0;
+  top: 0;
+}
+.top {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+.big {
+  font:
+    600 min(20.2vw, 330px)/1.06 Archivo,
+    sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -0.055em;
+  margin-left: -0.06em;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  color: #fff;
+  mix-blend-mode: difference;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+.big b {
+  display: inline-block;
+  font-weight: 600;
+  animation: up 1.1s var(--ease) backwards;
+}
+.sub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px clamp(24px, 4vw, 64px);
+  padding-block: 20px clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--ink);
+}
+.sub p:first-child {
+  font-size: clamp(24px, 2.9vw, 42px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+@keyframes up {
+  from {
+    transform: translateY(105%);
+  }
+}
+@media (max-width: 600px) {
+  header .w {
+    gap: 16px;
+  }
+  nav {
+    margin-right: -20px;
+  }
+  .sub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ========== 作品の紹介（画像、説明文、2列の並び） ========== */
+
+article + article {
+  margin-top: clamp(96px, 12vw, 200px);
+}
+.w article > .z:first-child,
+.full {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.tile {
+  background: var(--tile);
+  padding: clamp(32px, 6vw, 110px) clamp(16px, 14vw, 260px);
+  overflow: hidden;
+}
+.tile img {
+  mix-blend-mode: multiply;
+}
+.info {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  margin-top: 28px;
+}
+.info p {
+  margin-top: 4px;
+}
+ul {
+  padding: 0;
+  list-style: none;
+  margin-top: 16px;
+  color: var(--sub);
+}
+li + li {
+  margin-top: 6px;
+}
+dl div {
+  display: flex;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+dt {
+  flex: 0 0 6em;
+  color: var(--sub);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2.6vw, 32px);
+  margin-top: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+article .two > .z + .z {
+  margin-top: clamp(32px, 9vw, 150px);
+}
+.one {
+  max-width: 680px;
+  margin: clamp(32px, 4vw, 56px) auto 0;
+}
+@media (max-width: 720px) {
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========  ========== */
+
+.bn {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 18px);
+  margin-top: 32px;
+}
+@media (max-width: 720px) {
+  .bn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========  ========== */
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px clamp(20px, 2.6vw, 32px);
+  margin-top: 32px;
+}
+.logos article {
+  margin: 0;
+}
+.logos article > .z:first-child {
+  width: 100%;
+  margin-left: 0;
+}
+.logos h3 {
+  margin-top: 18px;
+}
+.logos .k {
+  margin-bottom: 8px;
+}
+.logos .z {
+  overflow: hidden;
+}
+.logos .z:first-child {
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.logos img {
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.logos .z:first-child img {
+  object-fit: contain;
+}
+@media (max-width: 720px) {
+  .logos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========  ========== */
+
+.dark {
+  --ink: #f3f3f1;
+  --sub: #adadaa;
+  --line: #3a3a39;
+  background: #0c0c0c;
+  color: var(--ink);
+  margin-top: clamp(88px, 11vw, 160px);
+  padding-bottom: clamp(88px, 11vw, 160px);
+}
+.par {
+  overflow: hidden;
+}
+.par img {
+  height: 118%;
+  object-fit: cover;
+}
+.wide {
+  aspect-ratio: 2/1;
+  max-height: 92vh;
+}
+.half {
+  aspect-ratio: 3/2;
+}
+.cap {
+  max-width: 42em;
+  margin: 28px 0 36px;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 720/406;
+  background: #000;
+  overflow: hidden;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.stage img.on {
+  opacity: 1;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0;
+}
+.bar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+#play {
+  flex: none;
+  min-width: 88px;
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: 500 15px inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+#play:hover {
+  background: var(--ink);
+  color: #0c0c0c;
+}
+.th {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.th button {
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  min-height: 44px;
+}
+.th img {
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.th [aria-current] img,
+.th button:hover img {
+  opacity: 1;
+}
+#photo h3 {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+#photo .two {
+  margin-top: clamp(12px, 2.6vw, 32px);
+}
+figcaption {
+  margin-top: 14px;
+}
+figcaption b {
+  display: block;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.5;
+}
+figcaption span {
+  color: var(--sub);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+#photo .split {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+#photo .split h3 {
+  margin: 0;
+}
+.split dl {
+  margin-top: 20px;
+}
+.split p {
+  margin-top: 12px;
+}
+.split h3 {
+  margin-top: 16px;
+  font-size: clamp(22px, 2.4vw, 36px);
+}
+.yt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.yt:hover {
+  background: var(--ink);
+  color: #0c0c0c;
+}
+.sns {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 4px;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.sns span {
+  color: var(--sub);
+}
+.mail {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 8px 0;
+  font-size: clamp(24px, 3vw, 42px);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+footer {
+  padding-block: clamp(72px, 9vw, 128px) 32px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.ret {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px clamp(24px, 3.4vw, 56px);
+  margin-top: 36px;
+}
+#photo .ret .two {
+  margin-top: 0;
+  gap: 8px;
+}
+.ret .two p {
+  font-size: 14px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+.ret .z {
+  overflow: hidden;
+}
+.ret img {
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+@media (max-width: 1000px) {
+  .ret {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+}
+@media (max-width: 720px) {
+  .split,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========  ========== */
+
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 0 0 1px #1113;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  pointer-events: none;
+  scale: 0;
+  transition: scale 0.35s var(--ease);
+}
+#cur.on {
+  scale: 1;
+}
+.fine .z {
+  cursor: none;
+}
+dialog {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #111;
+}
+dialog::backdrop {
+  background: #fffffffa;
+}
+dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+dialog figure {
+  display: grid;
+  place-items: center;
+  padding: 16px 16px 0;
+  min-height: 0;
+  height: 100%;
+}
+dialog img {
+  max-width: 100%;
+  max-height: calc(100dvh - 104px);
+  width: auto;
+  cursor: zoom-out;
+}
+dialog div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 12px 16px 16px;
+}
+@media (max-width: 600px) {
+  dialog p {
+    flex-basis: 100% !important;
+    text-align: center;
+  }
+}
+dialog p {
+  flex: 1 1 200px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+dialog button {
+  min-width: 72px;
+  min-height: 44px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+}
+dialog button:last-child,
+dialog button:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* ==========  ========== */
+
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  align-content: center;
+  padding-inline: max(4vw, 20px);
+  background: #0c0c0c;
+  color: #fff;
+  visibility: hidden;
+  clip-path: inset(100% 0 0 0);
+}
+#veil.inv {
+  background: #fff;
+  color: #111;
+}
+#veil p {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  font-weight: 600;
+  font-stretch: 125%;
+  font-size: clamp(38px, 9.4vw, 150px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+  white-space: nowrap;
+}
+#veil p span {
+  display: inline-block;
+  white-space: pre;
+}
+#veil small {
+  font-size: 16px;
+  margin-top: 8px;
+}
+h2:focus {
+  outline: none;
+}

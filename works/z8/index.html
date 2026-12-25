@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Nikon Z8 Webサイト リデザイン案</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&family=Jost:wght@100..900&display=swap">
+<style>
+
+:root{--bg:#070708;--ink:#f4f3f0;--sub:#b9b8b4;--line:#34343a;--silver:#e6e5e1;--key:#ffe100}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/2 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:500;word-break:auto-phrase}
+h2{font-size:clamp(29px,3.4vw,49px);line-height:1.5;letter-spacing:.03em}
+img{display:block;width:100%;height:auto}a{color:inherit}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
+.lead{color:var(--sub);margin-top:28px;max-width:30em}
+.num{font-family:Jost,sans-serif;font-weight:300;line-height:1;letter-spacing:-.01em}
+.fine{font-size:14px;line-height:1.8;color:var(--sub)}
+:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+
+/* 上部メニュー */
+header{position:sticky;top:0;z-index:5;background:#070708f2;border-bottom:1px solid #1e1e22}
+header .w{display:flex;align-items:center;gap:32px;height:76px;max-width:1440px;padding-inline:max(4vw,20px)}
+header b{font:400 23px/1 Jost,sans-serif;letter-spacing:.02em;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:32px}
+header a{text-decoration:none;font-size:16px;white-space:nowrap;padding:10px 0}
+header a:hover{color:var(--key)}
+.buy{background:var(--key);color:#111;padding:8px 22px!important;font-weight:500}.buy:hover{background:#fff;color:#111!important}
+
+/* 最初の画面 */
+.hero{position:relative;overflow:hidden;height:min(860px,64vw);min-height:640px;background:radial-gradient(ellipse 46% 62% at 68% 48%,#34343b,#131316 62%,var(--bg))}
+.hero img{position:absolute;width:min(67vw,1010px);right:-1.5vw;top:50%;translate:0 -47%}
+.hero::after{pointer-events:none;content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070708 12%,#070708b0 32%,transparent 52%),linear-gradient(0deg,#070708,transparent 24%)}
+.hero .w{position:absolute;inset:0;z-index:1;max-width:1440px;padding-inline:max(5vw,20px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero .z{font:300 clamp(120px,15.5vw,224px)/.8 Jost,sans-serif;letter-spacing:-.04em;margin-left:-.05em}
+.hero h1{font-size:clamp(30px,3.2vw,46px);line-height:1.6;letter-spacing:.06em;margin-top:44px}
+.hero p{color:#d2d1cd;margin-top:14px}
+.go{display:inline-block;margin-top:34px;padding:10px 34px;border:1px solid #8a8a8c;text-decoration:none;font-size:17px}.go:hover{background:#fff;color:#111}
+
+/* 4つの数字 */
+.key{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.key div{padding:44px 0 40px 32px;border-left:1px solid var(--line)}.key div:first-child{border:0;padding-left:0}
+.key .num{font-size:clamp(48px,5.6vw,80px)}.key small{font:400 19px/1 "Zen Kaku Gothic New";margin-left:6px;letter-spacing:0;white-space:nowrap}
+.key p:last-child{color:var(--sub);font-size:16px;margin-top:14px;line-height:1.6}
+
+/* 特長 */
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:150px;background:#0f0f11}
+.split .t{padding:60px clamp(28px,6vw,88px)}.split img{height:640px;object-fit:cover}
+.sensor{position:relative;margin-top:150px;overflow:hidden}
+.sensor img{height:min(820px,60vw);object-fit:cover}
+.under{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,6vw,96px);align-items:start;padding-top:56px}.under .lead{margin-top:10px}
+.photo{position:relative;margin-top:150px}.photo img{height:min(860px,62vw);object-fit:cover;object-position:50% 30%}
+.moment{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,110px);align-items:center;margin-top:160px}.moment img{aspect-ratio:10/9;object-fit:cover}
+.big{font-size:clamp(84px,10vw,144px);margin-top:44px}.big small{font:400 18px/1 "Zen Kaku Gothic New";margin-left:10px;letter-spacing:0}
+.night{position:relative;margin-top:150px}.night img{height:min(960px,67vw);object-fit:cover}.night::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050607e6,#05060780 26%,transparent 52%)}
+.night .w{position:absolute;inset:auto 0 0;z-index:1;padding-bottom:64px}.night .lead{margin-top:12px;color:#dcdcd8}
+.gal{margin-top:170px}.gal .m{display:grid;grid-template-columns:1.72fr 1fr;gap:16px;margin-top:52px}.gal img{height:100%;object-fit:cover}
+.movie{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,110px);align-items:center;margin-top:170px}
+.movie img{aspect-ratio:3/4;object-fit:cover;object-position:50% 12%}
+.movie dl{margin-top:44px}.movie dl div{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid var(--line);padding:22px 0}.movie dl div:last-child{border-bottom:1px solid var(--line)}
+.movie dt{color:var(--sub)}.movie dd{font-size:clamp(38px,4vw,56px)}.movie dd small{font:400 18px/1 "Zen Kaku Gothic New";margin-left:6px}
+.ang{margin-top:170px;background:#000;padding-block:110px}.ang .g{display:grid;grid-template-columns:1.15fr 1.3fr 1fr;gap:40px;align-items:end;margin-top:56px}
+.ang .g img{height:320px;object-fit:contain}.ang p{text-align:center;color:var(--sub);margin-top:18px;font-size:16px}
+
+/* 仕様：明るい面で読みやすく */
+.spec{background:var(--silver);color:#141416;padding-block:120px}
+.spec .w{display:grid;grid-template-columns:1fr 2fr;gap:40px clamp(32px,6vw,96px)}
+.spec dl div{display:grid;grid-template-columns:11em 1fr;gap:20px;padding:17px 0;border-top:1px solid #b9b8b3}.spec dl div:last-child{border-bottom:1px solid #b9b8b3}
+.spec dt{font-weight:500}.spec dd{color:#333337}.spec .fine{color:#55555a;margin-top:22px}
+.lens{background:#000;padding-block:120px 0;text-align:center}.lens .lead{margin-inline:auto}.lens img{max-width:1180px;margin:36px auto 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+footer{border-top:1px solid var(--line);padding-block:40px 48px}
+@media(max-width:860px){
+ body{font-size:17px}header nav{display:none}header .w{height:64px}
+ .hero{height:auto;min-height:0;padding-top:92vw}.hero img{width:104vw;right:-6vw;top:4vw;translate:none}.hero::after{background:linear-gradient(0deg,#070708 34%,transparent 62%)}
+ .hero .w{position:relative;padding-block:0 64px}.hero h1{margin-top:30px}
+ .key{grid-template-columns:1fr 1fr}.key div{padding:28px 0 26px 20px}.key div:nth-child(odd){border-left:0;padding-left:0}.key div:nth-child(n+3){border-top:1px solid var(--line)}
+ .split,.under,.movie,.moment,.spec .w{grid-template-columns:minmax(0,1fr)}.split,.sensor,.photo,.movie,.ang,.moment,.night,.gal{margin-top:88px}
+ .night img{height:130vw;object-position:62% 50%}.night .w{padding-bottom:40px}.gal .m{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:32px}.split img{height:92vw}.split .t{padding:44px 20px 52px}
+ .sensor img,.photo img{height:82vw}.under{gap:18px;padding-top:36px}
+ .ang{padding-block:72px}.ang .g{grid-template-columns:minmax(0,1fr)}.ang .g img{height:auto;max-width:300px;margin:auto}
+ .spec,.lens{padding-block:76px}.lens{padding-bottom:0}.spec dl div{grid-template-columns:minmax(0,1fr);gap:0;padding:14px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 動き（共通） ===== */
+.demo{background:#fff;color:#222;font:500 14px/1.6 "Zen Kaku Gothic New","Zen Maru Gothic",sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:6}
+.js .rv{opacity:0;translate:0 38px;transition:opacity .9s,translate 1.1s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;translate:none}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 0;scale:0 1;z-index:20;background:#ffe100}
+#toast{position:fixed;left:50%;bottom:28px;translate:-50% 90px;opacity:0;visibility:hidden;background:#fff;color:#222;padding:12px 24px;box-shadow:0 8px 40px #0006;z-index:30;transition:.4s;font:500 16px/1.6 sans-serif;width:max-content;max-width:90vw}#toast.on{translate:-50% 0;opacity:1;visibility:visible}
+#mb{display:none;background:none;border:0;color:inherit;width:46px;height:46px;padding:12px 10px;cursor:pointer}#mb i{display:block;height:2px;background:currentColor;margin:5px 0;transition:.3s}#mb[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){opacity:0}#mb[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:860px){#mb{display:block;flex:none;order:9}header .w{gap:8px!important}header nav{display:none!important}header nav.open{display:grid!important;position:absolute;left:0;right:0;top:100%;gap:0!important;background:#070708;padding:8px 20px 20px}header nav.open a{display:block!important;font-size:19px!important;padding:13px 0!important;border-bottom:1px solid #8885}}
+button{font-family:inherit}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hero img{will-change:transform}.js .hero img{animation:cam 1.8s cubic-bezier(.2,.7,.2,1) both}@keyframes cam{from{opacity:0;filter:brightness(.1);scale:1.06}}
+.shot{margin-top:26px;background:none;border:1px solid #8a8a8c;color:#fff;font-size:18px;padding:12px 30px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.shot:hover{border-color:var(--key)}.shot.on{background:var(--key);color:#111;border-color:var(--key)}
+.film{display:flex;gap:3px;height:40px;margin-top:18px;overflow:hidden;justify-content:flex-end}.film i{flex:0 0 52px;background:url(#) center/cover;opacity:.9}.moment figure{position:relative}.moment figure::after{content:"";position:absolute;inset:0;background:#fff;opacity:var(--fl,0);pointer-events:none}
+.iso{display:flex;align-items:center;gap:20px;margin-top:26px;max-width:520px}.iso output{font:300 34px/1 Jost;min-width:5.4em;white-space:nowrap}.iso input{flex:1;accent-color:var(--key);height:32px;min-width:0}
+.gal .m button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;display:block}.gal .m button:nth-child(2){grid-row:span 2}.gal .m button img{transition:scale .8s}.gal .m button:hover img{scale:1.04}.gal .m button:nth-child(1) img{aspect-ratio:3/2}.gal .m button:nth-child(3) img{aspect-ratio:2/1;object-position:30% 60%}
+dialog{border:0;padding:0;background:#000;color:#fff;max-width:96vw;max-height:96vh}dialog::backdrop{background:#000d}dialog img{width:auto;max-width:96vw;max-height:calc(94vh - 60px)}dialog div{display:flex;justify-content:space-between}dialog button{height:56px;min-width:84px;background:none;border:0;color:#fff;font-size:17px;cursor:pointer}
+@media(max-width:860px){.gal .m button:nth-child(2) img{aspect-ratio:1}}
+</style>
+</head>
+<body><div id="bar" aria-hidden="true"></div><p class="demo">学校課題のリデザイン作品です。株式会社ニコンの公式サイトではありません。</p>
+<header><div class="w"><b>Nikon Z8</b><nav><a href="#feature">特長</a><a href="#movie">動画</a><a href="#gallery">写真</a><a href="#spec">仕様</a><a href="#lens">レンズ</a></nav><button id="mb" type="button" aria-label="メニュー" aria-expanded="false"><i></i><i></i><i></i></button><a class="buy" href="#spec">購入案内</a></div></header>
+<main>
+<section class="hero"><img src="img/cam.webp" alt="ニコン Z8 の正面"><div class="w"><div class="z" lang="en">Z8</div><h1>本気の一枚を、<br>軽やかに。</h1><p>フルサイズミラーレスカメラ</p><a class="go" href="#feature">特長を見る</a></div></section>
+<div class="w"><div class="key">
+<div><p class="num">4571<small>万画素</small></p><p>有効画素数</p></div>
+<div><p class="num">120<small>コマ/秒</small></p><p>最高連続撮影速度 ※1</p></div>
+<div><p class="num">8.3K<small>60p</small></p><p>動画撮影 ※2</p></div>
+<div><p class="num">910<small>g</small></p><p>質量（約）※3</p></div>
+</div></div>
+<section class="split" id="feature"><img src="img/bike.jpg" alt="星空の下の道にとまる白い自転車" style="object-position:22% 50%"><div class="t"><h2>持ち出したくなる、<br>高い機動力。</h2><p class="lead">Z9から体積比で約30%小型化。優れた性能と機能を凝縮し、カメラバッグに納めてもかさばりません。静止画も動画も、どこへでも気軽に持ち出せます。</p></div></section>
+<section class="sensor"><img src="img/sensor.jpg" alt="積層型CMOSセンサー"><div class="w under"><h2>メカシャッターを、<br>なくすという答え。</h2><p class="lead">Z9と同様の積層型CMOSセンサーを搭載。ローリングシャッターひずみを最小限に抑えます。静かに、シャッターの摩耗を気にせず撮り続けられます。</p></div></section>
+<section class="w moment"><div><h2>光がそろう一瞬を、<br>逃さない。</h2><p class="lead">最高120コマ/秒の「ハイスピードフレームキャプチャー＋」を搭載。鳥が羽を広げた瞬間も、太陽が雲間からのぞく数秒も、確かに残します。</p><p class="num big">120<small>コマ/秒（最高）※1</small></p><button class="shot" type="button">押し続けて、連写を体験</button><div class="film" aria-hidden="true"></div></div><figure><img src="img/bird.jpg" alt="橙色の夕日と、岩場で休む鳥の影"></figure></section>
+<section class="photo"><img src="img/fuji.jpg" alt="夕空を映す浜辺と遠くの富士山"><div class="w under"><h2>空の色を、<br>なめらかなまま残す。</h2><p class="lead">HEIF形式に対応。青から橙へ移る夕空の豊かな階調を、白飛びと黒つぶれを抑えながら、美しいグラデーションで記録します。</p></div></section>
+<section class="night"><img src="img/star.jpg" alt="草原の木道と天の川"><div class="w"><h2>夜の奥まで、写しとる。</h2><p class="lead">常用感度はISO 64から25600。肉眼では見えにくい星の光も、静かな闇の質感とともに描きます。</p><label class="iso"><output>ISO 6400</output><input id="iso" type="range" min="0" max="6" value="5" aria-label="ISO感度"></label><p class="fine">つまみを動かすと明るさが変わります（見え方のイメージです）。</p></div></section>
+<section class="w movie" id="movie"><figure><img src="img/hanabi.jpg" alt="花火と夜景の写真"></figure><div><h2>映像も、<br>この一台で。</h2><p class="lead">12bit RAWや10bit ProRes 422 HQをカメラ内で記録。外部レコーダーがいらない、身軽な撮影を叶えます。</p><dl>
+<div><dt>RAW動画</dt><dd class="num">8.3K<small>60p</small></dd></div><div><dt>なめらかなスロー表現に</dt><dd class="num">4K<small>120p</small></dd></div><div><dt>4K 60pの長時間撮影 ※4</dt><dd class="num">125<small>分（最大）</small></dd></div></dl></div></section>
+<section class="w gal" id="gallery"><h2>撮りたい景色が、増えていく。</h2><div class="m"><button type="button"><img src="img/town.jpg" alt="夕暮れの桜の山と、灯りのともる町"></button><button type="button"><img src="img/nemo.jpg" alt="木漏れ日のネモフィラ"></button><button type="button"><img src="img/momiji.jpg" alt="闇に浮かぶ赤いもみじ"></button></div></section>
+<section class="ang"><div class="w"><h2>どこから見ても、道具の美しさ。</h2><div class="g"><div><img src="img/a1.jpg" alt="Z8 斜め前"><p>斜め前</p></div><div><img src="img/a2.jpg" alt="Z8 側面とチルト式モニター"><p>側面、チルト式モニター</p></div><div><img src="img/a3.jpg" alt="Z8 上面"><p>上面</p></div></div></div></section>
+<section class="spec" id="spec"><div class="w"><h2>主な仕様</h2><div><dl>
+<div><dt>有効画素数</dt><dd>4571万画素</dd></div><div><dt>撮像素子</dt><dd>35.9×23.9mm CMOSセンサー（フルサイズ／FXフォーマット）</dd></div><div><dt>ISO感度</dt><dd>ISO 64～25600</dd></div><div><dt>連続撮影</dt><dd>高速連続撮影 約20コマ/秒、最高120コマ/秒 ※1</dd></div><div><dt>動画</dt><dd>8.3K 60p（RAW）、8K UHD 30p、4K UHD 120p</dd></div><div><dt>モニター、通信</dt><dd>チルト式、タッチパネル、Bluetooth、SnapBridge</dd></div><div><dt>寸法</dt><dd>約144×118.5×83mm（幅×高さ×奥行き）</dd></div><div><dt>質量</dt><dd>約910g ※3　本体のみ 約820g</dd></div><div><dt>発売日、価格</dt><dd>2023年5月26日、オープンプライス</dd></div></dl>
+<p class="fine">※1 ハイスピードフレームキャプチャー＋［C120］設定時。　※2 N-RAW記録時。　※3 バッテリーおよびメモリーカードを含む。ボディーキャップ、アクセサリーシューカバーを除く。　※4 撮影条件により異なります。</p></div></div></section>
+<section class="lens" id="lens"><div class="w"><h2>NIKKOR Z レンズ</h2><p class="lead">14mmから1600mm ※5 まで。絞り開放からシャープに描く、多彩な単焦点レンズとズームレンズ。</p></div><img src="img/lens.jpg" alt="NIKKOR Z レンズのラインナップ"></section>
+</main><dialog aria-label="写真の拡大"><img alt=""><div><button type="button" id="pv">前へ</button><button type="button" id="nx">次へ</button><button type="button" id="cl">閉じる</button></div></dialog>
+<footer><div class="w fine">※5 Z TELECONVERTER TC-2.0x 使用時。<br>風景写真はすべて三角 優太が撮影したものです。写真はイメージです。<br>専門学校の課題作品をもとにしたリデザイン案です。株式会社ニコンの公式サイトではありません。　デザイン：三角 優太</div></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+// ===== 共通の部品 =====
+const $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
+const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; // 動きを減らす設定の人には動かさない
+
+// 画面に入った要素を、下からふわっと出す
+if (!calm) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  all('.key div,.split .t,.under,.moment>*,.night .w,.movie>*,.gal h2,.gal .m button,.ang h2,.ang .g>div,.spec dl div,.lens .w,.lens img').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+}
+// 一度だけ、画面に入ったときに実行する
+const once = (el, fn) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { threshold: 0.35 }); o.observe(el); };
+// 数字を0から数え上げる
+const countUp = (to, fn, ms = 1400) => {
+  if (calm) return fn(to);
+  const t0 = performance.now();
+  const step = (t) => { const p = clamp((t - t0) / ms); fn(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+// 読んだところまでの長さを、上の線で示す
+addEventListener('scroll', () => { $('#bar').style.scale = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ' 1'; }, { passive: true });
+// スマホのメニュー
+const mb = $('#mb'), nav = $('header nav');
+const menu = (o) => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); };
+mb.onclick = () => menu(!nav.classList.contains('open'));
+nav.onclick = () => menu(false);
+// 作品用のデモなので、この先のページがないリンクはお知らせを出す
+let tt; const toast = (m) => { $('#toast').textContent = m; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2600); };
+all('[data-demo]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast('作品用のデモのため、この先のページはありません'); }));
+
+
+// 1. 最初の画面：カーソルに合わせて、カメラがわずかに向きを変える
+const cam = $('.hero img');
+if (!calm && matchMedia('(hover:hover)').matches) $('.hero').addEventListener('pointermove', (e) => {
+  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+  cam.style.transform = `perspective(1200px) rotateY(${x * 7}deg) rotateX(${-y * 5}deg) translate(${-x * 22}px, ${-y * 14}px)`;
+});
+// 2. 4つの数字を数え上げる
+all('.key .num').forEach((n) => { const t = n.firstChild, v = t.textContent, to = parseFloat(v), k = v.replace(/[\d.]/g, ''), dec = v.includes('.') ? 1 : 0;
+  once(n, () => countUp(to, (x) => { t.textContent = x.toFixed(dec) + k; })); });
+// 3. 連写：押している間、1秒に120コマの速さで数える
+const shot = $('.shot'), num = $('.big').firstChild, film = $('.film'), fig = $('.moment figure'), src = $('.moment img').src;
+let t0 = 0, raf = 0, last = 0;
+const run = (t) => {
+  const n = Math.floor((t - t0) * 0.12); num.textContent = n;
+  if (n - last >= 8) { last = n; const f = document.createElement('i'); f.style.background = `url("${src}") ${50 + Math.sin(n) * 12}% 60%/150%`; film.append(f); if (film.children.length > 14) film.firstChild.remove(); if (!calm) fig.style.setProperty('--fl', last % 16 ? 0 : 0.1); }
+  raf = requestAnimationFrame(run);
+};
+const start = (e) => { e.preventDefault(); if (raf) return; film.replaceChildren(); t0 = performance.now(); last = 0; shot.classList.add('on'); raf = requestAnimationFrame(run); };
+const stop = () => { if (!raf) return; cancelAnimationFrame(raf); raf = 0; shot.classList.remove('on'); fig.style.setProperty('--fl', 0); shot.textContent = num.textContent + 'コマ撮れました。もう一度'; };
+shot.addEventListener('pointerdown', start); ['pointerup', 'pointercancel', 'blur'].forEach((n) => addEventListener(n, stop));
+shot.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') start(e); }); shot.addEventListener('keyup', stop); shot.addEventListener('contextmenu', (e) => e.preventDefault());
+// 4. ISO感度：つまみを動かすと、夜空の明るさが変わる
+const ISO = [64, 200, 800, 3200, 6400, 12800, 25600], iso = $('#iso');
+const setIso = () => { const v = +iso.value; $('.iso output').textContent = 'ISO ' + ISO[v]; $('.night img').style.filter = `brightness(${(0.12 + (v / 6) ** 1.5 * 1.25).toFixed(2)})`; };
+iso.oninput = setIso; setIso();
+// 5. 写真の拡大：前へ、次へ、矢印キー
+const box = $('dialog'), big = box.querySelector('img'), ph = all('.gal .m button'); let at = 0;
+const show = (k) => { at = (k + ph.length) % ph.length; const i = ph[at].querySelector('img'); big.src = i.src; big.alt = i.alt; };
+ph.forEach((b, k) => (b.onclick = () => { show(k); box.showModal(); }));
+$('#pv').onclick = () => show(at - 1); $('#nx').onclick = () => show(at + 1); $('#cl').onclick = () => box.close();
+box.onkeydown = (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+
+}
+</script></body></html>

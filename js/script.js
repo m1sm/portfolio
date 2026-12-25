@@ -16,6 +16,8 @@
     const s = zs[at].querySelector('img');
     big.src = s.src;
     big.alt = s.alt;
+    d.classList.toggle('tall', s.getAttribute('height') > s.getAttribute('width') * 2);
+    d.querySelector('figure').scrollTop = 0;
     d.querySelector('p').textContent = s.alt + '（' + (at + 1) + ' / ' + zs.length + '）';
     if (!calm.matches)
       big.animate(
@@ -30,6 +32,7 @@
     z.addEventListener('click', () => {
       show(k, 0);
       d.showModal();
+      d.querySelector('figure').scrollTop = 0;
       cur.classList.remove('on');
     }),
   );

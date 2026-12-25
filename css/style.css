@@ -729,3 +729,18 @@ dialog button:hover {
 h2:focus {
   outline: none;
 }
+
+/* ========== Webデザイン：改善後と改善前 ========== */
+.tile.solid img { mix-blend-mode: normal; box-shadow: 0 18px 60px #0003; }
+.ba { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: clamp(12px, 2.6vw, 32px); margin-top: clamp(32px, 5vw, 80px); align-items: start; }
+.ba p { color: var(--sub); font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+.ba p b { color: var(--ink); font-weight: 600; font-size: 18px; margin-right: 12px; }
+.ba .z { overflow: hidden; border: 1px solid var(--line); }
+.ba > div:first-child .z { position: relative; aspect-ratio: 1 / 1.12; }
+.ba > div:first-child .z::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, #0005); }
+@media (max-width: 720px) { .ba { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ba > div:last-child { width: 56%; } }
+article .live { margin-top: 28px; }
+.live a { display: inline-block; padding: 12px 28px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.live a:hover { background: #444; }
+dialog.tall figure { place-items: start center; overflow-y: auto; }
+dialog.tall img { width: min(100%, 1100px); max-height: none; }

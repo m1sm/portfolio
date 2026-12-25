@@ -752,3 +752,14 @@ dialog.tall img { width: min(100%, 1100px); max-height: none; }
 @media (max-width: 720px) { .was.bw { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .was.lw { grid-template-columns: repeat(3, minmax(0, 220px)); }
+
+#profile .lead { font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; line-height: 1.4; margin-bottom: 18px; }
+#profile h3 { margin: 30px 0 14px; font-size: 20px; }
+#profile .good { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 14px; }
+#profile .good li { line-height: 1.8; padding: 0; }
+#profile .good li::before { content: none; }
+#profile .good b { display: block; font-weight: 600; color: var(--ink); }
+#profile .split { align-items: start; }
+#profile .split > img { position: sticky; top: 90px; }
+#profile dd { word-break: auto-phrase; }
+@media (max-width: 720px) { #profile .split > img { position: static; } }

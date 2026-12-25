@@ -744,3 +744,6 @@ article .live { margin-top: 28px; }
 .live a:hover { background: #444; }
 dialog.tall figure { place-items: start center; overflow-y: auto; }
 dialog.tall img { width: min(100%, 1100px); max-height: none; }
+.was { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 10px clamp(12px, 2vw, 24px); margin-top: clamp(32px, 5vw, 80px); align-items: start; }
+.was p { grid-column: 1 / -1; color: var(--sub); font-size: 15px; line-height: 1.6; margin: 0; }
+.was p b { color: var(--ink); font-weight: 600; font-size: 18px; margin-right: 12px; }

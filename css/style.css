@@ -750,3 +750,5 @@ dialog.tall img { width: min(100%, 1100px); max-height: none; }
 
 .was.bw { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px clamp(6px, 1vw, 14px); }
 @media (max-width: 720px) { .was.bw { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.was.lw { grid-template-columns: repeat(3, minmax(0, 220px)); }

@@ -810,3 +810,6 @@ dialog.tall img { width: min(100%, 1100px); max-height: none; }
 #profile .split > img { position: sticky; top: 90px; }
 #profile dd { word-break: auto-phrase; }
 @media (max-width: 720px) { #profile .split > img { position: static; } }
+.ytw{margin-top:clamp(64px,8vw,112px)}
+.short{width:min(100%,300px);margin-inline:auto}
+

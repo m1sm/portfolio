@@ -536,7 +536,7 @@ figcaption span {
 .appshot img{width:auto;max-width:100%;max-height:640px;height:auto;border-radius:18px;border:1px solid var(--line)}
 .appshot figcaption{margin-top:10px;font-size:12px;color:var(--sub)}
 
-.site,.app+.app{margin-top:clamp(64px,8vw,112px)}
+.site,.app+.app,.site+.app{margin-top:clamp(64px,8vw,112px)}
 .appshot .z img{width:100%;max-height:none;border-radius:10px}
 
 .ytthumb {
